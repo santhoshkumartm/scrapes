@@ -1,0 +1,165 @@
+{
+  "image_path": "D:\\rar\\Scarpes\\annotate\\src\\data\\train\\images\\annotation_1746080797253.png",
+  "box_captions": [
+    {
+      "box": [
+        592.8800048828125,
+        258.6324462890625,
+        1019.010009765625,
+        321.460693359375
+      ],
+      "caption": "a pause button.",
+      "type": "input"
+    },
+    {
+      "box": [
+        732.6099853515625,
+        187.19808959960938,
+        779.1949462890625,
+        241.05001831054688
+      ],
+      "caption": "A symbol or logo related to a social media or application.",
+      "type": "logo"
+    },
+    {
+      "box": [
+        597.8629150390625,
+        274.587646484375,
+        731.2652587890625,
+        307.79345703125
+      ],
+      "caption": "The text or logo for an email application.",
+      "type": "text"
+    },
+    {
+      "box": [
+        757.9130859375,
+        453.76312255859375,
+        851.814208984375,
+        530.4534301757812
+      ],
+      "caption": "a back or back function.",
+      "type": "button"
+    },
+    {
+      "box": [
+        585.4776611328125,
+        335.543701171875,
+        1015.7088623046875,
+        394.201904296875
+      ],
+      "caption": "a pen or pencil.",
+      "type": "input"
+    },
+    {
+      "box": [
+        782.806396484375,
+        190.7752685546875,
+        878.66650390625,
+        235.484375
+      ],
+      "caption": "Vivium or a text editor.",
+      "type": "text"
+    },
+    {
+      "box": [
+        578.6036987304688,
+        542.5341796875,
+        1020.1102905273438,
+        603.393310546875
+      ],
+      "caption": "a bookmark or note-taking application.",
+      "type": "button"
+    },
+    {
+      "box": [
+        971.8772583007812,
+        344.2203369140625,
+        1014.3290405273438,
+        397.33966064453125
+      ],
+      "caption": "a symbol or symbol related to a user profile or account.",
+      "type": "icon"
+    },
+    {
+      "box": [
+        695.431640625,
+        540.8108520507812,
+        743.38134765625,
+        594.6719360351562
+      ],
+      "caption": "a web browser or web browser.",
+      "type": "logo"
+    },
+    {
+      "box": [
+        924.4298706054688,
+        347.7283630371094,
+        964.9800415039062,
+        391.0760803222656
+      ],
+      "caption": "An arrow or symbol.",
+      "type": "icon"
+    },
+    {
+      "box": [
+        593.7803955078125,
+        353.1216735839844,
+        685.2818603515625,
+        382.8522644042969
+      ],
+      "caption": "a row or column.",
+      "type": "text"
+    },
+    {
+      "box": [
+        743.7421875,
+        410.8292541503906,
+        1025.3875732421875,
+        446.8425598144531
+      ],
+      "caption": "a building or structure.",
+      "type": "text"
+    },
+    {
+      "box": [
+        745.62890625,
+        554.52490234375,
+        910.7550048828125,
+        582.3988037109375
+      ],
+      "caption": "the symbol for writing.",
+      "type": "text"
+    },
+    {
+      "box": [
+        154.4296875,
+        0.31317138671875,
+        1600,
+        793.5897216796875
+      ],
+      "caption": "a button to start a task or create a new item.",
+      "type": "image"
+    },
+    {
+      "box": [
+        594.9664306640625,
+        327.9540710449219,
+        687.4986572265625,
+        349.5641784667969
+      ],
+      "caption": "the word \"Paragraph\" or \"Paramount\" function.",
+      "type": "text"
+    },
+    {
+      "box": [
+        594.1119384765625,
+        332.03875732421875,
+        677.0771484375,
+        386.32061767578125
+      ],
+      "caption": "Password option.",
+      "type": "text"
+    }
+  ]
+}

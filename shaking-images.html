@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Box Animation</title>
+    <style>
+        #container {
+    position: relative;
+    width: 600px;
+    height: 400px;
+    margin: 50px auto;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+#box1, #box2 {
+    width: 100px;
+    height: 100px;
+    background: url('https://dummyimage.com/100x100/000/fff') no-repeat;
+    background-size: cover;
+    position: absolute;
+    transform-origin: center;
+    transform: rotateY(-180deg);
+    transition: transform 2s ease-in-out;
+}
+
+#box1 {
+    transform: rotateY(0deg) translateZ(100px);
+    background: url('https://dummyimage.com/100x100/ff0/000') no-repeat;
+    background-size: cover;
+    top: 0;
+    left: 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#box2 {
+    transform: rotateY(180deg) translateZ(200px);
+    background: url('https://dummyimage.com/100x100/00f/fff') no-repeat;
+    background-size: cover;
+    top: 100px;
+    left: 100px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#box1:hover, #box2:hover {
+    transform: translateZ(300px) scale(1.1);
+    opacity: 0.5;
+}
+
+    </style>    
+</head>
+<body>
+    <div id="container">
+        <div id="box1"></div>
+        <div id="box2"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script >
+        gsap.to("#box1", {
+    rotationY: 180,
+    rotationX: 180,
+    duration: 2,
+    delay: 0.5
+});
+
+gsap.to("#box2", {
+    rotationY: 360,
+    rotationX: 180,
+    duration: 2,
+    delay: 1
+});
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gallery</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        margin: 0;
+        background-color: black;
+        perspective: 800px;
+        perspective-origin: center center;
+        transform-style: preserve-3d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective-origin: center center;
+      }
+
+      .container {
+        position: relative;
+        width: 400px;
+        height: 400px;
+        transform-style: preserve-3d;
+        transition: all 0.3s ease-out;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotateX(0deg) translateZ(300px);
+        }
+        25% {
+          transform: rotateX(90deg) translateZ(300px);
+        }
+        50% {
+          transform: rotateX(180deg) translateZ(300px);
+        }
+        75% {
+          transform: rotateX(270deg) translateZ(300px);
+        }
+        100% {
+          transform: rotateX(360deg) translateZ(300px);
+        }
+      }
+
+      img {
+        transform-style: preserve-3d;
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        top: 0%;
+        left: 0%;
+      }
+
+      img:nth-child(1) {
+        transform-origin: center center;
+        animation: rotate 8s infinite linear reverse;
+      }
+
+      img:nth-child(2) {
+        transform-origin: center center;
+        animation: rotate 8s infinite linear -2s reverse;
+      }
+      
+      img:nth-child(3) {
+        transform-origin: center center;
+        animation: rotate 8s infinite linear -4s reverse;
+      }
+      
+      img:nth-child(4) {
+        transform-origin: center center;
+        animation: rotate 8s infinite linear -6s reverse;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  </head>
+  <body>
+    <section class="container">
+      <img src="https://unsplash.it/600/800" alt="image uh" id="img1" />
+      <img src="https://unsplash.it/600/801" alt="image uh" id="img2" />
+      <img src="https://unsplash.it/600/802" alt="image uh" id="img3" />
+      <img src="https://unsplash.it/600/803" alt="image uh" id="img4" />
+
+    
+    </section>
+    <script></script>
+  </body>
+</html>

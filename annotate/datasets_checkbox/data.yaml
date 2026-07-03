@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 7
+names: ['button', 'checkbox', 'dropdown', 'image', 'input', 'link', 'logo']
+
+roboflow:
+  workspace: santhoshkumar-rmtzr
+  project: mark-nscv6
+  version: 12
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/santhoshkumar-rmtzr/mark-nscv6/dataset/12

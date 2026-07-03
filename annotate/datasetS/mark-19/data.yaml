@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['button', 'image', 'input', 'logo', 'scrollbar']
+
+roboflow:
+  workspace: santhoshkumar-rmtzr
+  project: mark-nscv6
+  version: 19
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/santhoshkumar-rmtzr/mark-nscv6/dataset/19

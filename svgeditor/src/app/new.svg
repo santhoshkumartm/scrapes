@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 1024 1024" class="icon" version="1.1" fill="#000000" id="main_character">
+
+<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="SVGRepo_iconCarrier">
+
+<!-- Face Group -->
+<g id="face_group">
+  <path d="M320.22 209.72..." fill="#F0A1A4" id="left_cheek"/>
+  <path d="M326.73 245.57..." fill="#6E6C5B" id="left_eye"/>
+  <path d="M391.09 245.57..." fill="#6E6C5B" id="right_eye"/>
+  <path d="M376.34 269.22..." fill="#EFA3A3" id="face_contour"/>
+  <path d="M360.92 301.05..." fill="#6E6C5B" id="nose"/>
+</g>
+
+<!-- Torso Group -->
+<g id="body_group">
+  <path d="M372.71 667.75..." fill="#F4E6DD" id="torso"/>
+  <path d="M461.25 644.14..." fill="#F0A1A4" id="dress"/>
+</g>
+
+<!-- Facial Details Group -->
+<g id="facial_details">
+  <path d="M307.35 245.57..." fill="#F3E5DD" id="right_cheek"/>
+  <path d="M379.57 309.1zM348.77 310.19z" fill="#F0A1A4" id="chin_shadow"/>
+</g>
+
+</g>
+</svg>

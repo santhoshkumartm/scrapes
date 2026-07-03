@@ -1,0 +1,33 @@
+import styles from "@/styles/Home.module.css";
+import Image from "next/image";
+import { useContext, useRef } from "react";
+import Pic1 from "../../public/images/rock.jpg"
+import { TransitionContext } from "@/components/TransitionContext/TransitionContext";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
+export default function Home() {
+  const text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+  const { timeline } = useContext(TransitionContext);
+  const container = useRef(null);
+  const image = useRef(null);
+
+  useGSAP(() => {
+    const targets= gsap.utils.toArray(["h1","p", image.current]);
+    gsap.fromTo(targets, { opacity: 0,y:30 }, { opacity: 1, y:0, stagger: 0.1 })
+    timeline.add(gsap.to(container.current, { opacity: 0 }));
+  }, { scope: container.current });
+
+  return (
+    <main ref={container} className={styles.main}>
+      <h1>Home</h1>
+      <p>{text}</p>
+      <div ref={image} className={styles.imageContainer}>
+        <Image src={Pic1} alt="rock" fill placeholder="blur" />
+      </div>
+    </main>
+  );
+}
+
+
+

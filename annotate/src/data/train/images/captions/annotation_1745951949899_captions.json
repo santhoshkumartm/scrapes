@@ -1,0 +1,15 @@
+{
+  "image_path": "D:\\rar\\Scarpes\\annotate\\src\\data\\train\\images\\annotation_1745951949899.png",
+  "box_captions": [
+    {
+      "box": [
+        641.1310014137714,
+        184.10903134595395,
+        1204.197788946814,
+        744.1073350232307
+      ],
+      "caption": "UI element of type image",
+      "type": "image"
+    }
+  ]
+}

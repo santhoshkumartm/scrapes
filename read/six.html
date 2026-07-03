@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Layered Hero</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #1a1a1a;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: white;
+        overflow: hidden;
+      }
+
+      .hero-container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        perspective: 1000px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-card {
+        position: relative;
+        width: 90%;
+        max-width: 1200px;
+        aspect-ratio: 16/9;
+        transform-style: preserve-3d;
+        transform: translateZ(0);
+        opacity: 0;
+      }
+
+      .hero-layer {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        transform: translateZ(0);
+        transform-style: preserve-3d;
+      }
+
+      .hero-content {
+        transform: translateZ(100px);
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      }
+
+      h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .btn {
+        padding: 12px 32px;
+        background: #4169e1;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        text-decoration: none;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: #2850c9;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+        transform: translateZ(50px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-container">
+      <div class="hero-card">
+        <div class="hero-layer">
+          <div class="overlay"></div>
+          <div class="hero-content">
+            <h1>Trend is here</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.<br>Laudantium illum tenetur consequatur veritatis?</p>
+            <a href="#" class="btn">LEARN MORE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script>
+      window.addEventListener('load', () => {
+        // Initial animation
+        gsap.to('.hero-card', {
+          opacity: 1,
+          duration: 1,
+          ease: 'power2.out',
+          z: -100,
+        });
+
+        // Content animations
+        gsap.to('h1', {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          delay: 0.5,
+          ease: 'power2.out'
+        });
+
+        gsap.to('p', {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          delay: 0.7,
+          ease: 'power2.out'
+        });
+
+        gsap.to('.btn', {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          delay: 0.9,
+          ease: 'power2.out'
+        });
+
+        // Mouse move parallax effect
+        const container = document.querySelector('.hero-container');
+        const card = document.querySelector('.hero-card');
+
+        container.addEventListener('mousemove', (e) => {
+          const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+          const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+          
+          gsap.to(card, {
+            rotationY: xAxis,
+            rotationX: yAxis,
+            duration: 0.5,
+            ease: 'power2.out'
+          });
+        });
+
+        // Reset on mouse leave
+        container.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            rotationY: 0,
+            rotationX: 0,
+            duration: 1,
+            ease: 'power2.out'
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Infinite Gallery</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery {
+            position: relative;
+            width: 100%;
+            height: 600px;
+        }
+
+        .gallery-item {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            list-style: none;
+            transition: transform 0.5s ease-out;
+            transform-origin: center;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery-container">
+        <ul class="gallery">
+            <!-- Generated items will go here -->
+        </ul>
+    </div>
+
+    <script>
+        const gallery = document.querySelector('.gallery');
+        const itemCount = 8;
+        const items = [];
+        let positions = [];
+        const centerX = (window.innerWidth / 2)-100;
+        const spacing = 600; // Space between images
+        const moveDelay = 3000; // Time between movements
+
+        // Create initial positions array
+        for (let i = 0; i < itemCount; i++) {
+            positions.push(centerX + (i - Math.floor(itemCount/2)) * spacing);
+        }
+
+        // Create gallery items
+        for (let i = 0; i < itemCount; i++) {
+            const li = document.createElement('li');
+            li.className = 'gallery-item';
+            const img = document.createElement('img');
+            img.src = `https://unsplash.it/800/600?${i}`;
+            li.appendChild(img);
+            gallery.appendChild(li);
+            items.push(li);
+            
+            // Set initial positions
+            gsap.set(li, {
+                x: positions[i] - 200, // Center the items (200 is half of item width)
+                zIndex: i * -100,
+                rotationY: -15
+            });
+        }
+
+        function moveGallery() {
+            // Move all items one position to the right
+            items.forEach((item, index) => {
+                let nextIndex = (index + 1) % itemCount;
+                let zIndex = index === 0 ? (itemCount - 1) * -100 : (index - 1) * -100;
+                
+                gsap.to(item, {
+                    x: positions[nextIndex] - 200,
+                    zIndex: zIndex,
+                    duration: 1,
+                    ease: "power1.inOut"
+                });
+            });
+
+            // Rotate the items array
+            const firstItem = items.shift();
+            items.push(firstItem);
+        }
+
+        // Start automatic movement
+        setInterval(moveGallery, moveDelay);
+
+        // Optional: Add manual navigation with arrow keys
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                moveGallery();
+            }
+        });
+
+
+
+
+
+
+
+
+
+        // const gallery = document.querySelector('.gallery');
+        // const itemCount = 8;
+        // const items = [];
+        // let positions = [];
+        // const centerX = (window.innerWidth / 2)-100;
+        // const spacing = 600; // Space between images
+        // const moveDelay = 3000; // Time between movements
+
+        // // Create initial positions array
+        // for (let i = 0; i < itemCount; i++) {
+        //     positions.push(centerX + (i - Math.floor(itemCount/2)) * spacing);
+        // }
+
+        // // Create gallery items
+        // for (let i = 0; i < itemCount; i++) {
+        //     const li = document.createElement('li');
+        //     li.className = 'gallery-item';
+        //     const img = document.createElement('img');
+        //     img.src = `https://unsplash.it/800/600?${i}`;
+        //     li.appendChild(img);
+        //     gallery.appendChild(li);
+        //     items.push(li);
+            
+        //     // Set initial positions
+        //     gsap.set(li, {
+        //         x: positions[i] - 200, // Center the items (200 is half of item width)
+        //         zIndex: i * -100,
+        //         rotationY: -15
+        //     });
+        // }
+
+        // function moveGallery() {
+        //     // Move all items one position to the left
+        //     items.forEach((item, index) => {
+        //         let nextIndex = index === 0 ? itemCount - 1 : index - 1;
+        //         let zIndex = index === itemCount - 1 ? 0 : (itemCount - index) * -100;
+                
+        //         gsap.to(item, {
+        //             x: positions[nextIndex] - 200,
+        //             zIndex: zIndex,
+        //             duration: 1,
+        //             ease: "cubic-bezier(0.76, 0, 0.24, 1)"
+        //         });
+        //     });
+
+        //     // Rotate the items array in opposite direction
+        //     const lastItem = items.pop();
+        //     items.unshift(lastItem);
+        // }
+
+        // // Start automatic movement
+        // setInterval(moveGallery, moveDelay);
+
+    </script>
+</body>
+</html>

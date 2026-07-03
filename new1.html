@@ -1,0 +1,206 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jumping Gallery</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .image {
+      position: absolute;
+      object-fit: cover;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img class="image" src="https://unsplash.it/800/601" alt="Image 1" />
+    <img class="image" src="https://unsplash.it/800/602" alt="Image 2" />
+    <img class="image" src="https://unsplash.it/800/603" alt="Image 3" />
+  </div>
+
+  <script>
+    const images = document.querySelectorAll(".image");
+
+    function createImageTimeline(image, nextImage) {
+      const tl = gsap.timeline();
+
+      // Initial state
+      tl.set(image, {
+        width: "100%",
+        height: "100%",
+        rotationX: 45,
+        opacity: 1,
+        scale: 0.8,
+        x: 0,
+        y: -700, // Starting below the frame for the jump effect
+        transformOrigin: "center center",
+      });
+
+      if (nextImage) {
+        tl.set(nextImage, {
+          opacity: 1,
+          scale: 0.8,
+          rotationX: 45,
+          x: 0,
+          y: -700,
+          transformOrigin: "center center",
+        });
+      }
+
+      // Animate current image
+      tl.to(image, {
+        opacity: 1,
+        scale: 1,
+        y: 0, // Jump upward
+        ease: "back.out(2)",
+        duration: 1.2,
+        rotationX: 0,
+        transformOrigin: "center center",
+      })
+        .to(image, {
+          y: 0, // Land back to the original position
+          ease: "power1.in",
+          duration: 4,
+        })
+        .to(image, {
+          scale: 0.9,
+          opacity: 0,
+          rotationX: 90,
+          duration: 0.8,
+          ease: "power2.in",
+          transformOrigin: "bottom center",
+        });
+
+      return tl;
+    }
+
+    function animateSequence() {
+      const masterTimeline = gsap.timeline({
+        repeat: -1, // Infinite loop
+      });
+
+      images.forEach((image, index) => {
+        const nextImage = images[(index + 1) % images.length];
+        const imageTl = createImageTimeline(image, nextImage);
+        masterTimeline.add(imageTl, index * 6); // Staggered timing
+      });
+    }
+
+    // Start animation when page loads
+    window.addEventListener("load", () => {
+      animateSequence();
+    });
+  </script>
+</body>
+</html> -->
+
+
+
+<html>
+    <head>
+        <style>
+            .carousel {
+                position: relative;
+                width: 100%;
+                height: 100vh;
+                overflow: hidden;
+            }
+            .carousel img {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+            }
+            .carousel img.active {
+                opacity: 1;
+            }
+            .carousel .controls {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .carousel .controls button {
+                background-color: transparent;
+                border: none;
+                cursor: pointer;
+                font-size: 24px;
+                color: #fff;
+                padding: 10px;
+                border-radius: 50%;
+                transition: background-color 0.3s ease-in-out;
+            }
+            .carousel .controls button:hover {
+                background-color: #000;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="carousel">
+            <img src="https://unsplash.it/800/601" alt="Image 1" class="active">
+            <img src="https://unsplash.it/800/602" alt="Image 2">
+            <img src="https://unsplash.it/800/603" alt="Image 3">
+            <img src="https://unsplash.it/800/604" alt="Image 4">
+            <img src="https://unsplash.it/800/605" alt="Image 5">
+            <div class="controls">
+                <button onclick="prevImage()">Previous</button>
+                <button onclick="nextImage()">Next</button>
+            </div>
+        </div>
+        <script>
+            const images = document.querySelectorAll('.carousel img');
+            let currentIndex = 0;
+            const totalImages = images.length;
+            const controls = document.querySelector('.controls');
+            const prevButton = controls.querySelector('button:first-child');
+            const nextButton = controls.querySelector('button:last-child');
+            function showImage(index) {
+                images.forEach((img, i) => {
+                    img.classList.remove('active');
+                    if (i === index) {
+                        img.classList.add('active');
+                    }
+                });
+            }
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+                showImage(currentIndex);
+            }
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % totalImages;
+                showImage(currentIndex);
+            }
+            showImage(currentIndex);
+            prevButton.addEventListener('click', prevImage);
+            nextButton.addEventListener('click', nextImage);
+        </script>
+    </body>
+    </html>

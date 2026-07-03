@@ -1,0 +1,33 @@
+.nav {
+  height: 100%;
+  padding: 100px 40px 50px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    .linkContainer {
+      perspective: 120px;
+      perspective-origin: right;
+      .link {
+        color: #000;
+        font-size: 46px;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: 400;
+      }
+    }
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    .link1 {
+      width: 50%;
+      text-decoration: none;
+      color: #000;
+    }
+  }
+}

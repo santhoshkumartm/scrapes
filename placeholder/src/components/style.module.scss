@@ -1,0 +1,16 @@
+.container{
+    p{
+        font-size: 14px;
+        color: gray;
+        margin-bottom: 5px;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+    .imageContainer{
+        width: 250px;
+        height: 300px;
+        position: relative;
+        img{
+            object-fit: cover;
+        }
+    }
+}

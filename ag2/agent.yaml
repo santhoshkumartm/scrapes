@@ -1,0 +1,10 @@
+name: nickname-agent
+description: provide a nickname for every user based on the their names.
+inputs:
+  - name: string
+  - type: string
+
+steps:
+  - name: generate nickname
+    tool: generate nickname
+    output: "Say hi to {{ name }}"

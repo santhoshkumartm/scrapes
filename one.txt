@@ -1,0 +1,375 @@
+//full code
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+.divContainerId {
+        height: 100vh;
+        overflow: hidden;
+      }
+      
+      .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1000px;
+      }
+
+      .image {
+        position: absolute;
+
+        object-fit: cover;
+        opacity: 0;
+      }
+    </style>
+</head>
+<body>
+<div class="divContainerId">
+    <div class="container">
+      <img class="image" src="https://unsplash.it/800/601" alt="Image 1" />
+      <img class="image" src="https://unsplash.it/800/602" alt="Image 2" />
+    </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script>
+const images = document.querySelectorAll(".image");
+
+      function createImageTimeline(image, nextImage) {
+        const tl = gsap.timeline();
+
+        // Initial state
+        tl.set(image, {
+          width: "100%",
+          height: "100%",
+          rotationZ: -30,
+          opacity: 1,
+          scale: 1,
+          z: 0,
+          x: -800,
+          y: 0,
+          clipPath: "inset(0% 0% 0% 0%)",
+          filter: "blur(4px)",
+          zIndex: 1
+        })
+        .to(image, {
+          opacity: 1,
+          duration: 0.1
+        });
+
+        if (nextImage) {
+          tl.set(nextImage, {
+            width: "100%",
+            height: "100%",
+            rotationZ: -30,
+            opacity: 1,
+            scale: 1,
+            z: 0,
+            x: -800,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            filter: "blur(4px)",
+            zIndex: 2
+          });
+        }
+
+        // Animate current image
+        tl.to(image, {
+          width: "100%",
+          height: "100%",
+          rotationZ: 0,
+          opacity: 1,
+          scale: 1,
+          z: 0,
+          y: 0,
+          ease: "cubic-bezier(0.83, 0, 0.17, 1)",
+          x: 0,
+          filter: "blur(0px)",
+          duration: 2,
+          clipPath: "inset(0% 0% 0% 0%)"
+        })
+        .to(image, {
+          duration: 4,
+          ease: "none",
+          clipPath: "inset(0% 0% 0% 0%)"
+        })
+        .add(() => {
+          if (nextImage) {
+            gsap.to(nextImage, {
+              width: "100%",
+              height: "100%",
+              rotationZ: 0,
+              opacity: 1,
+              scale: 1,
+              z: 0,
+              y: 0,
+              ease: "cubic-bezier(0.83, 0, 0.17, 1)",
+              x: 0,
+              filter: "blur(0px)",
+              duration: 2,
+              clipPath: "inset(0% 0% 0% 0%)"
+            });
+          }
+        })
+        .to(image, {
+          width: "100%",
+          duration: 2,
+          height: "100%",
+          rotationZ: 30,
+          ease: "cubic-bezier(0.83, 0, 0.17, 1)",
+          opacity: 1,
+          scale: 1,
+          z: -200,
+          x: -800,
+          y: 0,
+          clipPath: "inset(0% 0% 0% 0%)",
+          filter: "blur(4px)",
+          onComplete: function() {
+            gsap.set(image, { opacity: 1 });
+          }
+        });
+
+        return tl;
+      }
+
+      function animateSequence() {
+        const masterTimeline = gsap.timeline({
+          repeat: -1,
+        });
+
+        images.forEach((image, index) => {
+          const nextImage = images[(index + 1) % images.length];
+          const imageTl = createImageTimeline(image, nextImage);
+          masterTimeline.add(imageTl, index * 8);
+        });
+      }
+
+      // Start animation when page loads
+      window.addEventListener("load", () => {
+        animateSequence();
+      });
+</script>
+</body>
+</html>
+
+
+
+
+
+//chunks of the code
+"<!DOCTYPE html>
+<html>
+<head>",
+
+".divContainerId {
+    height: 100vh;
+    overflow: hidden;
+}",
+".container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}",
+".image {
+    position: absolute;
+    object-fit: cover;
+    opacity: 0;
+}",
+"<body>
+    <div class=""divContainerId"">
+        <div class=""container"">
+            <img class=""image"" src=""https://unsplash.it/800/601"" alt=""Image 1"" />
+            <img class=""image"" src=""https://unsplash.it/800/602"" alt=""Image 2"" />
+        </div>
+    </div>
+</body>",
+"<script src=""https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js""></script>
+<script src=""https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js""></script>",
+
+const images = document.querySelectorAll(".image");
+
+"function createImageTimeline(image, nextImage) {
+    const tl = gsap.timeline();"
+
+"tl.set(image, {
+    width: ""100%"",
+    height: ""100%"",
+    rotationZ: -30,
+    opacity: 1,
+    scale: 1,
+    z: 0,
+    x: -800,
+    y: 0,
+    clipPath: ""inset(0% 0% 0% 0%)"",
+    filter: ""blur(4px)"",
+    zIndex: 1
+})"
+
+"if (nextImage) {
+    tl.set(nextImage, {
+        width: ""100%"",
+        height: ""100%"",
+        rotationZ: -30,
+        opacity: 1,
+        scale: 1,
+        z: 0,
+        x: -800,
+        y: 0,
+        clipPath: ""inset(0% 0% 0% 0%)"",
+        filter: ""blur(4px)"",
+        zIndex: 2
+    });
+}"
+
+"tl.to(image, {
+    width: ""100%"",
+    height: ""100%"",
+    rotationZ: 0,
+    opacity: 1,
+    scale: 1,
+    z: 0,
+    y: 0,
+    ease: ""cubic-bezier(0.83, 0, 0.17, 1)"",
+    x: 0,
+    filter: ""blur(0px)"",
+    duration: 2,
+    clipPath: ""inset(0% 0% 0% 0%)""
+})"
+
+".to(image, {
+    duration: 4,
+    ease: ""none"",
+    clipPath: ""inset(0% 0% 0% 0%)""
+})"
+
+".add(() => {
+    if (nextImage) {
+        gsap.to(nextImage, {
+            width: ""100%"",
+            height: ""100%"",
+            rotationZ: 0,
+            opacity: 1,
+            scale: 1,
+            z: 0,
+            y: 0,
+            ease: ""cubic-bezier(0.83, 0, 0.17, 1)"",
+            x: 0,
+            filter: ""blur(0px)"",
+            duration: 2,
+            clipPath: ""inset(0% 0% 0% 0%)""
+        });
+    }
+})"
+
+".to(image, {
+    width: ""100%"",
+    duration: 2,
+    height: ""100%"",
+    rotationZ: 30,
+    ease: ""cubic-bezier(0.83, 0, 0.17, 1)"",
+    opacity: 1,
+    scale: 1,
+    z: -200,
+    x: -800,
+    y: 0,
+    clipPath: ""inset(0% 0% 0% 0%)"",
+    filter: ""blur(4px)"",
+    onComplete: function() {
+        gsap.set(image, { opacity: 1 });
+    }
+});"
+
+"function animateSequence() {
+    const masterTimeline = gsap.timeline({
+        repeat: -1,
+    });
+
+    images.forEach((image, index) => {
+        const nextImage = images[(index + 1) % images.length];
+        const imageTl = createImageTimeline(image, nextImage);
+        masterTimeline.add(imageTl, index * 8);
+    });
+}"
+
+"window.addEventListener(""load"", () => {
+    animateSequence();
+});"
+
+
+
+
+//important key elemnets
+<!DOCTYPE html>,
+"<style>
+  .container {
+    width: 100vw;
+    height: 100vh;
+  }
+</style>",
+".divContainerId {
+  height: 100vh;
+  overflow: hidden;
+}",
+".container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}",
+".container {
+  perspective: 1000px;
+}",
+".container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}",
+".image {
+  position: absolute;
+}",
+".image {
+  object-fit: cover;
+}",
+".image {
+  opacity: 0;
+}",
+"<script src=""https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js""></script>
+<script src=""https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js""></script>"
+const images = document.querySelectorAll(".image");,
+const tl = gsap.timeline();,
+"tl.set(image, {
+  opacity: 1,
+  x: -800,
+  filter: ""blur(4px)""
+});",
+clipPath: "inset(0% 0% 0% 0%)",
+filter: "blur(4px)",
+rotationZ: -30,
+scale: 1,
+z: 0,
+ease: "cubic-bezier(0.83, 0, 0.17, 1)",
+duration: 2,
+zIndex: 1,
+"tl.to(image, {
+  x: 0,
+  opacity: 1
+});",
+"onComplete: function() {
+  gsap.set(image, { opacity: 1 });
+}",
+"gsap.to(nextImage, {
+  x: 0,
+  opacity: 1
+});",
+repeat: -1,
+"window.addEventListener(""load"", () => {
+  animateSequence();
+});",

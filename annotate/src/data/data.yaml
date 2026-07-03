@@ -1,0 +1,5 @@
+train: ../train/images
+val: ../train/images  # Using the same images for validation
+nc: 7
+names: ['button', 'dropdown', 'icon', 'image', 'input', 'logo', 'text']
+

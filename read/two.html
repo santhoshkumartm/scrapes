@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowing Gallery</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .gallery {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            transform-style: preserve-3d;
+        }
+
+        .gallery-item {
+            position: absolute;
+            width: 400px;
+            height: 600px;
+            list-style: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.5s ease-out;
+            transform-origin: center;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item.center {
+            z-index: 100;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery-container">
+        <ul class="gallery">
+            <!-- Generated items will go here -->
+        </ul>
+    </div>
+
+    <script>
+        const gallery = document.querySelector('.gallery');
+        const itemCount = 8;
+        const items = [];
+        let centerIndex = 0;
+
+        // Create gallery items
+        for (let i = 0; i < itemCount; i++) {
+            const li = document.createElement('li');
+            li.className = 'gallery-item';
+            const img = document.createElement('img');
+            img.src = `https://source.unsplash.com/random/400x600?${i}`;
+            li.appendChild(img);
+            gallery.appendChild(li);
+            items.push(li);
+        }
+
+        function updatePositions() {
+            const centerX = window.innerWidth / 2 - 200; // Center point
+            items.forEach((item, index) => {
+                let relativePos = (index - centerIndex + itemCount) % itemCount;
+                let x, z, scale, opacity, rotateY;
+                
+                if (relativePos === 0) {
+                    // Center image
+                    x = centerX;
+                    z = 0;
+                    scale = 1.2;
+                    opacity = 1;
+                    rotateY = 0;
+                    item.classList.add('center');
+                } else if (relativePos < 0 || relativePos === itemCount - 1) {
+                    // Left side images
+                    x = centerX - (Math.abs(relativePos) * 300);
+                    z = -200;
+                    scale = 0.8;
+                    opacity = 0.8;
+                    rotateY = 15;
+                    item.classList.remove('center');
+                } else {
+                    // Right side images (behind center)
+                    x = centerX + (relativePos * 150);
+                    z = -300 - (relativePos * 100);
+                    scale = 0.8 - (relativePos * 0.1);
+                    opacity = 0.8 - (relativePos * 0.1);
+                    rotateY = -25;
+                    item.classList.remove('center');
+                }
+
+                gsap.to(item, {
+                    x: x,
+                    z: z,
+                    scale: scale,
+                    opacity: opacity,
+                    rotationY: rotateY,
+                    duration: 1,
+                    ease: "power2.inOut"
+                });
+            });
+        }
+
+        // Initialize positions
+        updatePositions();
+
+        // Automatic movement
+        function moveNext() {
+            centerIndex = (centerIndex + 1) % itemCount;
+            updatePositions();
+        }
+
+        // Start automatic movement
+        setInterval(moveNext, 3000);
+
+    
+    </script>
+</body>
+</html>

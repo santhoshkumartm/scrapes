@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowing Gallery</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective:500px;
+      }
+
+      .image {
+        position: absolute;
+
+        object-fit: cover;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img class="image" src="https://unsplash.it/800/601" alt="Image 1" />
+      <img class="image" src="https://unsplash.it/800/602" alt="Image 2" />
+    </div>
+
+    <script>
+      const images = document.querySelectorAll(".image");
+
+      function createImageTimeline(image) {
+        const tl = gsap.timeline();
+
+        // Initial state
+        tl.set(image, {
+          width: "100%",
+          height: "100%",
+          rotationZ: 0,
+          opacity: 1,
+          scale: 1,
+          z: 1000,
+          y: 0,
+          x: 0,
+          clipPath: "inset(0% 0% 0% 0% )",
+          filter: "blur(4px) ",
+        })
+          // Rotate to front
+          .to(image, {
+            width: "100%",
+            height: "100%",
+            rotationZ: 0,
+            opacity: 1,
+            scale: 1,
+            z: 0,
+            y: 0,
+            ease: "cubic-bezier(0.83, 0, 0.17, 1)",
+            x: 0,
+            filter: "blur(0px) ",
+            duration: 1,
+            clipPath: "inset(0% 0% 0% 0% )",
+          })
+          // Hold position
+          .to(image, {
+            duration: 3,
+            ease: "none",
+            clipPath: "inset(0% 0% 0% 0% )",
+          })
+          // Rotate out
+          .to(image, {
+            width: "100%",
+            height: "100%",
+            rotationZ: 0,
+            opacity: 1, 
+            scale: 1,
+            ease: "power2.out",
+            z: -500,
+            y: 0,
+            x: 0,
+            clipPath: "inset(0% 0% 0% 0% )",
+            filter: "blur(4px) ",
+          })
+ 
+
+        return tl;
+      }
+
+      function animateSequence() {
+        const masterTimeline = gsap.timeline({
+          repeat: -1,
+        });
+
+        images.forEach((image, index) => {
+          const imageTl = createImageTimeline(image);
+          // Position each image timeline to start after the previous one completely finishes
+          masterTimeline.add(imageTl, index * 4.6); // 4.6 = 0.8 (in) + 3.0 (hold) + 0.8 (out)
+        });
+
+        return masterTimeline;
+      }
+
+      // Start animation when page loads
+      window.addEventListener("load", () => {
+        animateSequence();
+      });
+    </script>
+  </body>
+</html>

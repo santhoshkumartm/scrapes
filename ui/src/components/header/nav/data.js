@@ -1,0 +1,39 @@
+export const data = [
+    {
+        title:"Projects",
+        href:"/"
+    },{
+        title:"Contact",
+        href:"/"
+    },
+    {
+        title:"About",
+        href:"/"
+    },
+    {
+        title:"Career",
+        href:"/"
+    },
+    {
+        title:"Blog",
+        href:"/"
+    }
+]
+
+export const FooterLinks = [
+    {
+        title:"Facebook",
+        href:"/"
+    },{
+        title:"Linkedin",
+        href:"/"
+    },
+    {
+        title:"Instagram",
+        href:"/"
+    },
+    {
+        title:"Twitter",
+        href:"/"
+    }
+]

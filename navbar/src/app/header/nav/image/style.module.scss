@@ -1,0 +1,15 @@
+.imageContainer{
+    display: none;
+}
+
+@media only screen and (min-width: 1000px){
+    .imageContainer{
+        display: block;
+        height: 450px;
+        width: 550px;
+        position: relative;
+        img{
+            object-fit: cover;
+        }
+    }
+}

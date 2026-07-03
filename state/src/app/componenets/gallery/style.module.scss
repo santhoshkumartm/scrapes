@@ -1,0 +1,25 @@
+.gallery{
+    height: 120vh;
+    clip-path: polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%);
+    .imageContainer{
+        height: 100%;
+        width: 100%;
+        position: relative;
+        img{
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+    .vignette{
+        width:25vw;
+        height:30vw;
+        position: fixed;
+        top: 0%;
+        border-radius: 1.5vw;
+        overflow: hidden;
+        img{
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "scarpes",
+  "version": "1.0.0",
+  "description": "Chain of Thought Generator",
+  "main": "cotGenerator.js",
+  "scripts": {
+    "start": "node cotGenerator.js"
+  },
+  "dependencies": {
+    "cli-progress": "^3.12.0",
+    "csv-parse": "^5.5.3",
+    "openai": "^4.85.2"
+  }
+}

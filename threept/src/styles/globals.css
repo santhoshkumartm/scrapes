@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  max-width: 980px;
+}
+
+.page{
+  width: 100%;
+}
+
+.header{
+  display: flex;
+  padding: 20px;
+}
+
+a{
+  font-size: 26px;
+  font-weight: 500;
+  margin-right: 20px;
+  text-decoration: none;
+  color: #000;
+}

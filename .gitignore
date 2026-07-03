@@ -1,0 +1,21 @@
+# Dependency directories
+**/node_modules/
+.venv/
+venv/
+env/
+**/__pycache__/
+*.pyc
+
+# Build directories
+**/.next/
+**/dist/
+**/out/
+**/build/
+**/.vercel/
+
+# Editor and local caches
+.vscode/
+.history/
+.idea/
+.DS_Store
+Thumbs.db

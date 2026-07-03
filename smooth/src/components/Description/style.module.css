@@ -1,0 +1,17 @@
+.description{
+    z-index: 1;
+    position: relative;
+    width: 100%;
+    color: white;
+    font-size: 3vw;
+    margin-top: 37vw;
+    text-transform: uppercase;
+    margin-left: 10vw;
+
+}
+
+
+.description p{
+ margin: 0%;
+position: relative;
+}

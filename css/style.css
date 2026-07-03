@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    overflow-y: hidden;
+    height: 100vh;
+    width: 100vw;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    cursor: none;
+}
+
+.gallery-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.scroll-container {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 70vh;
+    display: flex;
+    gap: 4vw;
+    padding: 0 5vw;
+    will-change: transform;
+}
+
+.video-card {
+    position: relative;
+    width: 60vw;
+    height: 100%;
+    flex: 0 0 auto;
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    transition: transform 0.5s ease-out;
+}
+
+.video-card video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover video {
+    opacity: 1;
+}
+
+.card-content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.video-card:hover .card-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Custom Cursor */
+.cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    z-index: 9999;
+    transition: transform 0.2s ease;
+}
+
+.cursor.active {
+    transform: scale(1.5);
+}

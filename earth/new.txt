@@ -1,0 +1,60 @@
+Let me break down the reasoning process based on your request "can you give me the 3d cube rotation animation using only html,css, and the cube only rotates vertically and the cube stops 4 seconds rotation when every face came to the front":
+Initial Request Analysis:
+Your request emphasized three core aspects:
+
+3D Cube Rotation – The cube should rotate in 3D space.
+Vertical Rotation Only – The cube should rotate only along the X-axis.
+Pause Mechanism – The cube must stop for 4 seconds when each face comes to the front.
+Core Requirements Understanding:
+a) Technical Constraints:
+The animation should be purely HTML & CSS, with no JavaScript.
+The rotation must happen on the X-axis (vertical spin).
+The pause effect should be created using a keyframe animation timing technique.
+b) Visual Needs:
+Smooth 3D transformation for a seamless animation experience.
+Defined cube faces with clear colors to distinguish each side.
+Proper depth perception for a realistic 3D look.
+Technical Implementation Decisions:
+a) Scene Setup:
+.scene {
+  width: 200px;
+  height: 200px;
+  margin: 100px auto;
+  perspective: 1000px;
+}
+Ensures the correct 3D perspective for depth perception.
+Centers the cube to maintain a professional layout.
+b) Cube Structure:
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateVerticalPause 24s infinite linear;
+}
+Uses preserve-3d to maintain depth during rotation.
+Applies rotateVerticalPause animation to control movement.
+c) Face Positioning Strategy:
+.front  { transform: translateZ(100px); }
+.back   { transform: rotateX(180deg) translateZ(100px); }
+.right  { transform: rotateX(90deg) translateZ(100px); }
+.left   { transform: rotateX(-90deg) translateZ(100px); }
+Correctly positions each face at an equal distance from the cube's center.
+Ensures rotation along the X-axis.
+Vertical Rotation with 4-Second Pause:
+@keyframes rotateVerticalPause {
+  0%, 16.66% { transform: rotateX(0deg); } 
+  20.83%, 37.49% { transform: rotateX(90deg); } 
+  41.66%, 58.32% { transform: rotateX(180deg); } 
+  62.49%, 79.15% { transform: rotateX(270deg); } 
+  83.32%, 100% { transform: rotateX(360deg); } 
+}
+Breaks the animation into five stages, with each face pausing for 4 seconds before rotating to the next face.
+16.66% intervals ensure even timing distribution.
+Visual Enhancement Decisions:
+Distinct background colors for better face visibility.
+Box shadow on cube faces to enhance depth perception.
+Balanced animation speed (24s total) to accommodate 4-second pauses per face.
+
+
+Then the final code is as follows:
